@@ -98,6 +98,8 @@ header.solid{--hdr-ink:var(--fg);--hdr-ink-muted:var(--fg-faint)}
 .hero{position:relative;min-height:min(820px,92vh);display:flex;align-items:flex-end;overflow:hidden;
   margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 7rem);
   padding-bottom:4rem;background:var(--navy-deep)}
+.hero-photo{position:absolute;inset:0;z-index:0;background-image:url('img/capacetes.jpg');background-size:cover;background-position:center 30%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg, rgba(11,24,38,.94) 0%, rgba(11,24,38,.86) 32%, rgba(16,36,58,.55) 60%, rgba(16,36,58,.35) 100%)}
 .hero-scene{position:absolute;inset:0;z-index:0}
 .hero-inner{position:relative;z-index:2;max-width:1180px;margin-inline:auto;width:100%;
   padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));}
@@ -115,6 +117,7 @@ header.solid{--hdr-ink:var(--fg);--hdr-ink-muted:var(--fg-faint)}
 .split p.body-lg{color:var(--fg-muted);font-size:1.04rem;margin-top:1.1rem;max-width:58ch}
 .illustration{aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,var(--blue),var(--navy-deep));
   display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(16,36,58,.18)}
+.photo-bg{background-size:cover;background-position:center}
 
 /* ---------- services ---------- */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2.4rem}
@@ -164,11 +167,14 @@ header.solid{--hdr-ink:var(--fg);--hdr-ink-muted:var(--fg-faint)}
 @media (max-width:560px){.segrow{grid-template-columns:1fr}}
 .seg{border-radius:14px;overflow:hidden;position:relative;aspect-ratio:4/3;display:flex;align-items:flex-end;padding:1rem;
   background:linear-gradient(160deg, var(--blue), var(--navy-deep))}
+.seg.photo{background-size:cover;background-position:center}
+.seg.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg, rgba(13,27,40,.82) 0%, rgba(13,27,40,.15) 65%)}
 .seg span{color:#fff;font-weight:700;font-family:var(--font-display);font-size:1rem;position:relative;z-index:1}
-.seg svg{position:absolute;right:.6rem;top:.6rem;opacity:.35;color:#fff}
+.seg svg{position:absolute;right:.6rem;top:.6rem;opacity:.35;color:#fff;z-index:1}
 
 /* ---------- cta band ---------- */
-.ctaband{background:var(--navy-deep);border-radius:20px;padding:clamp(2.2rem,5vw,3.4rem);position:relative;overflow:hidden;
+.ctaband{background:linear-gradient(100deg, rgba(16,36,58,.95) 0%, rgba(16,36,58,.82) 45%, rgba(16,36,58,.55) 100%), url('img/cantina.jpg');
+  background-size:cover;background-position:center;border-radius:20px;padding:clamp(2.2rem,5vw,3.4rem);position:relative;overflow:hidden;
   display:grid;grid-template-columns:1.3fr auto;gap:2rem;align-items:center}
 @media (max-width:760px){.ctaband{grid-template-columns:1fr}}
 .ctaband::before{content:"";position:absolute;inset:-40% -10% auto auto;width:60%;aspect-ratio:1;border-radius:50%;
@@ -285,34 +291,21 @@ footer .wrap{padding-block:3rem 2rem;padding-left:max(16px, env(safe-area-inset-
 
 <main>
   <section class="hero" id="inicio">
+    <div class="hero-photo" aria-hidden="true"></div>
     <div class="hero-scene" aria-hidden="true">
       <svg width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0">
         <defs>
-          <linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#174A73"/>
-            <stop offset="1" stop-color="#0b1824"/>
-          </linearGradient>
-          <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
-            <path d="M56 0H0V56" fill="none" stroke="rgba(255,255,255,.055)" stroke-width="1"/>
-          </pattern>
           <radialGradient id="glow" cx="78%" cy="18%" r="60%">
-            <stop offset="0" stop-color="#19A878" stop-opacity=".35"/>
+            <stop offset="0" stop-color="#19A878" stop-opacity=".25"/>
             <stop offset="1" stop-color="#19A878" stop-opacity="0"/>
           </radialGradient>
         </defs>
-        <rect width="1440" height="900" fill="url(#heroGrad)"/>
-        <rect width="1440" height="900" fill="url(#grid)"/>
         <rect width="1440" height="900" fill="url(#glow)"/>
-        <g opacity=".9" transform="translate(980,170)">
-          <circle cx="0" cy="0" r="150" fill="none" stroke="rgba(255,255,255,.14)"/>
-          <circle cx="0" cy="0" r="104" fill="none" stroke="rgba(255,255,255,.18)"/>
-          <path d="M-34 14c0-26 15-44 34-44s34 18 34 44" fill="none" stroke="#19A878" stroke-width="5" stroke-linecap="round"/>
-          <rect x="-44" y="10" width="88" height="56" rx="8" fill="#0d1b28" stroke="#19A878" stroke-width="3"/>
-          <circle cx="0" cy="40" r="7" fill="#19A878"/>
-        </g>
-        <g opacity=".55" transform="translate(150,620)">
-          <path d="M70 0 L140 40 V120 C140 165 109 196 70 210 C31 196 0 165 0 120 V40 Z" fill="none" stroke="#19A878" stroke-width="3"/>
-          <path d="M38 108 L62 132 L108 78" fill="none" stroke="#19A878" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g opacity=".85" transform="translate(1120,150)">
+          <circle cx="0" cy="0" r="78" fill="none" stroke="rgba(255,255,255,.22)"/>
+          <path d="M-18 7c0-14 8-23 18-23s18 9 18 23" fill="none" stroke="#19A878" stroke-width="4" stroke-linecap="round"/>
+          <rect x="-23" y="5" width="46" height="29" rx="5" fill="#0d1b28" stroke="#19A878" stroke-width="2.4"/>
+          <circle cx="0" cy="21" r="4" fill="#19A878"/>
         </g>
       </svg>
     </div>
@@ -342,15 +335,7 @@ footer .wrap{padding-block:3rem 2rem;padding-left:max(16px, env(safe-area-inset-
         <p class="body-lg" style="margin-top:1rem">A Visão HSE atua como parceira técnica da sua empresa, com orientação direta sobre o que precisa ser feito, em que ordem e com qual prioridade — sem gerar burocracia desnecessária nem promessas que a lei não permite cumprir.</p>
         <a class="btn btn-dark" style="margin-top:1.8rem" href="#contato">Fale com um especialista</a>
       </div>
-      <div class="illustration reveal" aria-hidden="true">
-        <svg width="62%" viewBox="0 0 200 160" fill="none">
-          <rect x="10" y="20" width="180" height="120" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.25)"/>
-          <path d="M30 40h60M30 55h90M30 70h70" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/>
-          <rect x="30" y="92" width="36" height="36" rx="6" fill="#19A878" opacity=".85"/>
-          <path d="M40 110l8 8 16-16" stroke="#0d1b28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M84 108h86M84 120h60" stroke="rgba(255,255,255,.3)" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </div>
+      <div class="illustration photo-bg reveal" style="background-image:url('img/equipe.jpg')" role="img" aria-label="Profissional de segurança do trabalho em campo"></div>
     </div>
   </section>
 
@@ -449,8 +434,8 @@ footer .wrap{padding-block:3rem 2rem;padding-left:max(16px, env(safe-area-inset-
       <h2 style="margin-top:.7rem;font-size:clamp(1.6rem,3vw,2.3rem)">Levamos soluções em Segurança do Trabalho para diferentes realidades.</h2>
     </div>
     <div class="segrow">
-      <div class="seg reveal"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V9l6-4 6 4v12M15 21V5l6 4v12"/></svg><span>Indústrias</span></div>
-      <div class="seg reveal"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M6 21V9l5-4v16M15 21V11l4 2v8"/></svg><span>Construção civil</span></div>
+      <div class="seg photo reveal" style="background-image:url('img/industria.jpg')"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V9l6-4 6 4v12M15 21V5l6 4v12"/></svg><span>Indústrias</span></div>
+      <div class="seg photo reveal" style="background-image:url('img/construcao.jpg')"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M6 21V9l5-4v16M15 21V11l4 2v8"/></svg><span>Construção civil</span></div>
       <div class="seg reveal"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h12v9H3zM15 12h3l3 3v3h-6z"/><circle cx="7" cy="19" r="1.6"/><circle cx="18" cy="19" r="1.6"/></svg><span>Transportadoras e logística</span></div>
       <div class="seg reveal"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l9-6 9 6M5 10v10h14V10"/></svg><span>Comércio</span></div>
       <div class="seg reveal"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c3 3 5 6 5 9a5 5 0 0 1-10 0c0-3 2-6 5-9Z"/></svg><span>Agronegócio</span></div>
